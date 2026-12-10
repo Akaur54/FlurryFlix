@@ -8,6 +8,8 @@ describe('names', () => {
     expect(breedName('germanshepherd')).toBe('German Shepherd')
     expect(breedName('frise/bichon')).toBe('Bichon Frise')
     expect(breedName('spaniel/cocker')).toBe('Cocker Spaniel')
+    expect(breedName('german/shepherd')).toBe('German Shepherd')
+    expect(breedName('australian/kelpie')).toBe('Australian Kelpie')
   })
   it('flattens and sorts the breed list', () => {
     expect(flattenBreeds({ retriever: ['golden'], akita: [] })).toEqual([

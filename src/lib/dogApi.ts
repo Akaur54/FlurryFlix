@@ -25,8 +25,12 @@ const JOINED: Record<string, string> = {
   frise: 'Frise',
 }
 
+/** Sub-breeds whose name reads main-first, e.g. german/shepherd is "German Shepherd". */
+const MAIN_FIRST = new Set(['german', 'australian', 'english', 'french', 'irish', 'scottish', 'welsh', 'swiss', 'japanese', 'indian'])
+
 export function breedName(path: string): string {
   const [main, sub] = path.split('/')
+  if (sub && MAIN_FIRST.has(main)) return cap(`${main} ${sub}`)
   const m = JOINED[main] ?? cap(main)
   return sub ? `${cap(sub)} ${m}` : m
 }
