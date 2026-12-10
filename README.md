@@ -1,101 +1,157 @@
-# 🐾 FurryFlix
+<div align="center">
 
-A fast, accessible dog-care magazine: 16 in-depth guides on training, nutrition, grooming and safety, a live breed explorer backed by the open [Dog CEO API](https://dog.ceo/dog-api/), full-text search, bookmarks and dark mode.
+<img src="docs/logo.svg" width="72" alt="FurryFlix logo" />
 
-**Live:** https://akaur54.github.io/FlurryFlix/
+# FurryFlix
 
-![CI](https://github.com/Akaur54/FlurryFlix/actions/workflows/ci.yml/badge.svg)
+**A fast, accessible dog-care magazine.** 16 in-depth guides on training, nutrition, grooming and safety, plus a live explorer of every breed in the open Dog CEO library.
 
-Built with React 18, TypeScript, React Router 7 and Vite 7. Tested with Vitest and Testing Library. Deployed to GitHub Pages by GitHub Actions.
+[**Live site →**](https://akaur54.github.io/FlurryFlix/)
+
+[![CI](https://github.com/Akaur54/FlurryFlix/actions/workflows/ci.yml/badge.svg)](https://github.com/Akaur54/FlurryFlix/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-64%20passing-2ea44f?style=flat-square)
+![Coverage](https://img.shields.io/badge/coverage-98%25-2ea44f?style=flat-square)
+![Lighthouse accessibility](https://img.shields.io/badge/Lighthouse%20a11y-100-2ea44f?style=flat-square)
+<br/>
+![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_7-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router_7-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
+
+<br/>
+
+<img src="docs/screenshots/showcase.jpg" alt="FurryFlix home page on desktop, with the mobile home page and the dark-mode breed explorer on phones" />
+
+</div>
+
+---
+
+## Highlights
+
+- 🔎 **Full-text search** across all 12,740 words of article text. Title matches rank first, and the query lives in the URL so results can be shared.
+- 🐕 **Breed explorer** built on the [Dog CEO API](https://dog.ceo/dog-api/), with photo galleries for every breed. Requests are cached, photos load lazily, and a drawn placeholder appears if the API is down.
+- 📖 **Article pages** with reading time, a table of contents, a reading-progress bar, bookmarks and related reads.
+- 🌗 **Dark mode** that follows the system setting and remembers the visitor's choice, with no flash on load.
+- ♿ **Accessible by default**: Lighthouse accessibility score of 100, a skip link, keyboard focus states, labelled controls and reduced-motion support.
+- ✅ **Tested and automated**: 64 tests at 98% line coverage. CI runs lint, typecheck, tests with a coverage gate and the build, then deploys to GitHub Pages.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/articles.jpg" alt="Articles page searching for 'training', with topic filters and article cards" /></td>
+    <td width="50%"><img src="docs/screenshots/article.jpg" alt="Article page with a table of contents beside the article text" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Search and topic filters</b><br/><sub>Live results with counts per topic</sub></td>
+    <td align="center"><b>Article page</b><br/><sub>Table of contents and easy-to-read text</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/breeds.jpg" alt="Breed explorer in dark mode showing a Golden Retriever gallery and family favourites" /></td>
+    <td width="50%"><img src="docs/screenshots/contact.jpg" alt="Contact form with name, email, topic and message fields" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Breed explorer (dark mode)</b><br/><sub>A gallery for every breed in the API</sub></td>
+    <td align="center"><b>Contact form</b><br/><sub>Validates input and opens a filled-in email</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile.jpg" alt="Three phone screens: home page, article contents in dark mode, and breed cards in dark mode" />
+  <br/><sub><b>Built for phones too</b>: the layout adapts from 390 px phones to wide desktops</sub>
+</p>
 
 ---
 
 ## v2 by the numbers
 
-v1 was my first React project (Create React App, 2023). v2 is a rewrite of the same content with the same brand. Every figure below was measured on both builds, in the same environment, on 10 Dec 2026.
+v1 was my first React project (Create React App, 2023). v2 rewrites it with the same content and brand. Every figure below was measured on both builds in the same environment.
 
-| | v1 (CRA) | v2 | Change |
-|---|---|---|---|
+| Metric | v1 (CRA) | v2 | Change |
+|---|:---:|:---:|:---:|
 | Lighthouse performance, mobile (median of 3) | 93 | **96** | +3 |
-| Largest Contentful Paint, mobile (median of 3) | 3.05 s | **1.87 s** | **−39%** |
-| Lighthouse accessibility, mobile | 78 | **100** | +22 |
-| Lighthouse accessibility, desktop | 89 | **100** | +11 |
-| Lighthouse SEO | 100 | 100 | = |
-| First-load JavaScript (gzip) | 92.1 kB, one bundle | **70.5 kB** + 7 lazy route chunks | **−23%** |
-| Article text on first load | all of it | **0 kB** (29.8 kB chunk, loaded on demand) | |
-| npm audit vulnerabilities | 115 (5 critical, 38 high) | **0** | −115 |
-| Installed packages | 1,569 | **282** | **−82%** |
-| Automated tests | 1 (the CRA default, failing) | **64 passing** | |
-| Test coverage (lines / branches) | none | **98% / 94.6%** | CI fails under 85% |
-| Components for 16 articles | 15 hand-written JSX files + 3 listing pages | **1 data-driven page** | |
-| Hard-coded routes | 23 | **8**, with redirects so all 23 old URLs still work | |
-| Hot-linked images | 43 watermarked iStock previews + 5 dead `source.unsplash.com` links | **0** (openly licensed Dog CEO photos, drawn fallback) | |
-| Unused server packages in the client (express, nodemailer, cors, axios, concurrently) | 5 | **0** | |
+| Largest Contentful Paint, mobile | 3.05 s | **1.87 s** | **−39%** |
+| Lighthouse accessibility, mobile / desktop | 78 / 89 | **100 / 100** | +22 / +11 |
+| First-load JavaScript (gzip) | 92.1 kB | **70.6 kB** | **−23%** |
+| Article text in the first load | all of it | **0 kB**, loaded on demand | |
+| npm audit vulnerabilities | 115 (5 critical) | **0** | −115 |
+| Installed packages | 1,569 | **282** | −82% |
+| Automated tests | 1, failing | **64 passing** | |
+| Line / branch coverage | none | **98% / 94.6%** | |
+| Components needed for 16 articles | 15 hand-written JSX files | **1 data-driven page** | |
+| Routes | 23 hard-coded | **8**, with all 23 old URLs redirected | |
+| Hot-linked watermarked stock images | 43 | **0** | |
 
-Lighthouse ran headless Chrome against `vite preview` (v2) and a static server (v1) with the default mobile and desktop presets. Best practices is 96 on both: the sandbox where I measured blocks external image hosts, so both builds log failed image requests.
+<sub>Lighthouse ran in headless Chrome with the default mobile and desktop presets, against <code>vite preview</code> for v2 and a static server for v1.</sub>
 
-## What changed
+---
 
-**Content as data.** The 15 article components (`blog1.js` … `Readmore5.js`) and the vet guide were parsed into structured JSON (`src/content/bodies.json`): headings, paragraphs, lists and inline bold/italic/links. One `ArticlePage` renders all of them. `scripts/build-content.mjs` regenerates the catalog (titles, categories, dates, word counts) and CI fails if it is stale. Data fixes during the migration:
-- 16 leftover JSX fragments removed
-- a duplicated title fixed
-- an impossible date (31 April) corrected
-- 7 fake list-item headings turned into real `h3`s
+## Architecture
 
-**Features**
-- **Search** across titles, excerpts and full article text, ranked title > excerpt > body. The query is kept in the URL, so results can be shared.
-- **Topics** (Training, Health & Nutrition, Care, Grooming, Breeds, Lifestyle) with counts.
-- **Article pages** with reading time, a table of contents, a reading-progress bar, copy-link and related reads.
-- **Bookmarks** saved on the device. They stay in sync across components and browser tabs (`useSyncExternalStore` plus the `storage` event).
-- **Breed explorer**: 10 family favourites with temperament notes, every breed in the Dog CEO library with a filter, and a photo gallery per breed. Requests are de-duplicated in memory and cached for the session. Photos load only when they scroll near the viewport. If the API is down, a drawn placeholder is shown.
-- **Contact form** with validation and accessible errors (focus goes to the first problem). Drafts are saved on the device. Submitting opens the visitor's mail app with the message filled in. v1 only wrote to `localStorage` and showed a fake "sent".
-- **Dark mode** that follows the system setting and remembers the visitor's choice, with no flash on load.
-- **404 page**, an error boundary, a skip link, reduced-motion support and a layout that works from phone to desktop widths.
+```mermaid
+flowchart LR
+  subgraph Browser
+    R[HashRouter] --> P[Lazy-loaded pages]
+    P --> C[(catalog.json<br/>titles, dates, word counts)]
+    P -. on demand .-> L[(library chunk<br/>article text, search index)]
+    P --> D[Dog CEO client]
+    P --> S[(localStorage<br/>bookmarks, theme, drafts)]
+  end
+  D -- de-duplicated, cached for the session --> API[(dog.ceo API)]
+```
 
-**Engineering**
-- TypeScript strict mode, ESLint with zero warnings allowed, and lazy-loaded routes.
-- `HashRouter`, so deep links work on GitHub Pages without a server.
-- Self-hosted variable fonts (Fredoka and Inter). No third-party font requests.
-- Links inside article content are restricted to `http`, `https` and `mailto`.
+- **Content as data.** Articles live in `src/content/` as structured blocks (headings, paragraphs, lists, inline links). `scripts/build-content.mjs` regenerates word counts, and CI fails if they are stale.
+- **Small first load.** The home page ships only the catalog. Article text and the search index arrive in a separate chunk when a visitor opens an article or searches.
+- **Resilient images.** Photos are requested only when they scroll near the viewport. Responses are cached for the session, and a failed request shows a drawn placeholder instead of a broken image.
+- **Safe content.** Links inside article text are limited to `http`, `https` and `mailto`.
 
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
   content/       catalog.json (metadata) · bodies.json (article text)
   lib/           catalog · library (lazy) · dogApi · contact · storage · text
   hooks/         useBookmarks · useTheme · useAsync · useDocumentTitle
-  components/    Layout · ArticleCard · ArticleBody · DogPhoto · RichText · …
+  components/    Layout · ArticleCard · ArticleBody · DogPhoto · RichText · ErrorBoundary
   pages/         Home · Articles · ArticlePage · Breeds · Saved · Contact · NotFound
   test/          setup, fake Dog CEO API, router render helper
 scripts/build-content.mjs
-.github/workflows/ci.yml                 lint → typecheck → test + coverage → build → deploy
-.github/workflows/claude-code-review.yml AI review on every pull request
+.github/workflows/ci.yml                  lint → typecheck → test + coverage → build → deploy
+.github/workflows/claude-code-review.yml  AI review on every pull request
 ```
+</details>
 
-## Run it
+---
+
+## Getting started
 
 ```bash
+git clone https://github.com/Akaur54/FlurryFlix.git
+cd FlurryFlix
 npm ci
-npm run dev        # http://localhost:5173
-npm test           # 64 tests
-npm run coverage   # coverage report in ./coverage
-npm run build      # production build in ./dist
+npm run dev          # http://localhost:5173
 ```
 
-The contact form sends to the address in `VITE_CONTACT_EMAIL`, or to the default set in `src/lib/contact.ts`.
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the 64 tests |
+| `npm run coverage` | Runs the tests with a coverage report in `./coverage` (fails under 85%) |
+| `npm run lint` · `npm run typecheck` | ESLint (zero warnings allowed) and TypeScript strict mode |
+| `npm run build` | Production build in `./dist` |
+| `node scripts/build-content.mjs` | Regenerates the catalog after editing article text |
+
+The contact form sends to the address in `VITE_CONTACT_EMAIL`, or to the default in `src/lib/contact.ts`.
 
 ## CI/CD
 
-- **CI** (`ci.yml`) runs on every push and pull request:
-  1. content check
-  2. lint and typecheck
-  3. tests with an 85% coverage gate
-  4. production build
+Every push and pull request runs **content check → lint → typecheck → tests with an 85% coverage gate → build**. Coverage and gzip bundle sizes are posted to the job summary. A push to `main` then publishes `dist/` to the `gh-pages` branch, which GitHub Pages serves.
 
-  It writes coverage and gzip bundle sizes to the job summary. On `main` it then publishes `dist/` to the `gh-pages` branch.
-- **Claude Code Review** (`claude-code-review.yml`) reviews each pull request and posts inline comments. One-time setup: add an `ANTHROPIC_API_KEY` repository secret.
+Pull requests also get an automated **Claude code review** with inline comments. This needs an `ANTHROPIC_API_KEY` repository secret.
 
 ## Credits
 
-Dog photos come from the [Dog CEO API](https://dog.ceo/dog-api/), which serves the Stanford Dogs Dataset. The articles are general guidance, not veterinary advice.
+Dog photos come from the [Dog CEO API](https://dog.ceo/dog-api/) and its [open image collection](https://github.com/jigsawpieces/dog-api-images), which is based on the Stanford Dogs Dataset. Articles are general guidance, not veterinary advice.
+
+<div align="center"><sub>Built by <a href="https://github.com/Akaur54">Amanpreet Kaur</a></sub></div>

@@ -7,7 +7,7 @@ export function dogFetch({ fail = false, delay = 0 }: { fail?: boolean; delay?: 
     if (fail) return new Response('nope', { status: 500 })
     const img = (b: string) => `https://images.dog.ceo/breeds/${b.replace('/', '-')}/photo_${++n}.jpg`
     let message: unknown
-    if (url.endsWith('/breeds/list/all')) message = { pug: [], retriever: ['golden', 'curly'], germanshepherd: [], husky: [] }
+    if (url.endsWith('/breeds/list/all')) message = { pug: [], retriever: ['golden', 'curly'], german: ['shepherd'], husky: [] }
     else {
       const m = url.match(/\/breed\/(.+?)\/images\/random(?:\/(\d+))?$/)
       if (!m) return new Response('not found', { status: 404 })

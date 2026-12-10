@@ -3,7 +3,7 @@ import { breedProfiles } from './catalog'
 /** v1 breed cards, mapped to Dog CEO API paths. */
 const PATHS: Record<string, string> = {
   Labrador: 'labrador',
-  'German Shepherd': 'germanshepherd',
+  'German Shepherd': 'german/shepherd',
   Pomeranian: 'pomeranian',
   'Cocker Spaniel': 'spaniel/cocker',
   Pug: 'pug',
