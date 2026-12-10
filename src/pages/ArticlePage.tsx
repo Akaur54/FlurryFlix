@@ -57,24 +57,22 @@ export default function ArticlePage() {
           <Link to="/articles">Articles</Link> <span aria-hidden="true">/</span>{' '}
           <Link to={`/articles?category=${encodeURIComponent(a.category)}`}>{a.category}</Link>
         </nav>
-        <div className="article__top">
-          <header className="article__head">
-            <h1>{a.title}</h1>
-            <div className="meta meta--lg">
-              <span className="chip">{a.category}</span>
-              <time dateTime={a.date}>{formatDate(a.date)}</time>
-              <span><Clock width={16} height={16} /> {readingMinutes(a)} min read</span>
-            </div>
-            <div className="article__actions">
-              <BookmarkButton slug={a.slug} title={a.title} />
-              <button type="button" className="btn btn--ghost btn--sm" onClick={share}>{copied ? 'Link copied' : 'Copy link'}</button>
-            </div>
-          </header>
-          <figure className="article__hero">
-            <DogPhoto breed={a.breed} eager alt={`A ${breedName(a.breed)}`} />
-            <figcaption className="muted">{breedName(a.breed)} · Dog CEO API</figcaption>
-          </figure>
-        </div>
+        <header className="article__head">
+          <h1>{a.title}</h1>
+          <div className="meta meta--lg">
+            <span className="chip">{a.category}</span>
+            <time dateTime={a.date}>{formatDate(a.date)}</time>
+            <span><Clock width={16} height={16} /> {readingMinutes(a)} min read</span>
+          </div>
+          <div className="article__actions">
+            <BookmarkButton slug={a.slug} title={a.title} />
+            <button type="button" className="btn btn--ghost btn--sm" onClick={share}>{copied ? 'Link copied' : 'Copy link'}</button>
+          </div>
+        </header>
+        <figure className="article__hero">
+          <DogPhoto breed={a.breed} eager alt={`A ${breedName(a.breed)}`} />
+          <figcaption className="muted">{breedName(a.breed)} · Dog CEO API</figcaption>
+        </figure>
         <div className="article__layout">
           {toc.length > 2 && (
             <aside className="toc" aria-label="On this page">

@@ -41,11 +41,11 @@
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/articles.jpg" alt="Articles page searching for 'training', with topic filters and article cards" /></td>
-    <td width="50%"><img src="docs/screenshots/article.jpg" alt="Article page with title, reading time, photo and table of contents" /></td>
+    <td width="50%"><img src="docs/screenshots/article.jpg" alt="Article page with a table of contents beside the article text" /></td>
   </tr>
   <tr>
     <td align="center"><b>Search and topic filters</b><br/><sub>Live results with counts per topic</sub></td>
-    <td align="center"><b>Article page</b><br/><sub>Reading time, contents, save and share</sub></td>
+    <td align="center"><b>Article page</b><br/><sub>Table of contents and easy-to-read text</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/breeds.jpg" alt="Breed explorer in dark mode showing a Golden Retriever gallery and family favourites" /></td>
