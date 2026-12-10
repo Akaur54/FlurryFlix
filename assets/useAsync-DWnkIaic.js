@@ -1,0 +1,1 @@
+import{r as n}from"./index-DeiO1nfF.js";function i(o,t){const[e,a]=n.useState({key:t,s:{status:"loading"}});return n.useEffect(()=>{let s=!0;return o().then(r=>s&&a({key:t,s:{status:"ready",data:r}}),r=>s&&a({key:t,s:{status:"error",error:r instanceof Error?r:new Error(String(r))}})),()=>{s=!1}},[t]),e.key===t?e.s:{status:"loading"}}export{i as u};
