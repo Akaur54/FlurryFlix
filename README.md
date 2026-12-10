@@ -1,127 +1,101 @@
-# 🐾 Dog Blog Website
+# 🐾 FurryFlix
 
-A beautiful, user-friendly blog platform built with **React.js** to celebrate our furry friends! 🐶 This website allows dog lovers to read, explore, and share content related to dogs — from health tips and breed guides to adorable stories and pictures.
+A fast, accessible dog-care magazine: 16 in-depth guides on training, nutrition, grooming and safety, a live breed explorer backed by the open [Dog CEO API](https://dog.ceo/dog-api/), full-text search, bookmarks and dark mode.
 
-Deployed seamlessly via **GitHub Pages**, this blog offers an engaging and responsive experience across devices.
+**Live:** https://akaur54.github.io/FlurryFlix/
 
----
+![CI](https://github.com/Akaur54/FlurryFlix/actions/workflows/ci.yml/badge.svg)
 
-## 🌟 Highlights
-
-- 🐕 Dog-centric content with an elegant and clean UI
-- 📱 Fully responsive and mobile-friendly layout
-- ⚛️ Built with modern **React.js** architecture
-- 🌐 Deployed using **GitHub Pages** for hassle-free access
-- 💡 Intuitive navigation and visually rich components
-- 🎨 Styled using CSS Modules for component-level design control
+Built with React 18, TypeScript, React Router 7 and Vite 7. Tested with Vitest and Testing Library. Deployed to GitHub Pages by GitHub Actions.
 
 ---
 
-## 🛠️ Tech Stack
+## v2 by the numbers
 
-| Technology     | Purpose                                   |
-|----------------|-------------------------------------------|
-| **React.js**   | Frontend framework for building UI        |
-| **CSS Modules**| Modular styling for individual components |
-| **GitHub Pages** | Hosting and deployment solution         |
+v1 was my first React project (Create React App, 2023). v2 is a rewrite of the same content with the same brand. Every figure below was measured on both builds, in the same environment, on 10 Dec 2026.
 
----
+| | v1 (CRA) | v2 | Change |
+|---|---|---|---|
+| Lighthouse performance, mobile (median of 3) | 93 | **96** | +3 |
+| Largest Contentful Paint, mobile (median of 3) | 3.05 s | **1.87 s** | **−39%** |
+| Lighthouse accessibility, mobile | 78 | **100** | +22 |
+| Lighthouse accessibility, desktop | 89 | **100** | +11 |
+| Lighthouse SEO | 100 | 100 | = |
+| First-load JavaScript (gzip) | 92.1 kB, one bundle | **70.5 kB** + 7 lazy route chunks | **−23%** |
+| Article text on first load | all of it | **0 kB** (29.8 kB chunk, loaded on demand) | |
+| npm audit vulnerabilities | 115 (5 critical, 38 high) | **0** | −115 |
+| Installed packages | 1,569 | **282** | **−82%** |
+| Automated tests | 1 (the CRA default, failing) | **64 passing** | |
+| Test coverage (lines / branches) | none | **98% / 94.6%** | CI fails under 85% |
+| Components for 16 articles | 15 hand-written JSX files + 3 listing pages | **1 data-driven page** | |
+| Hard-coded routes | 23 | **8**, with redirects so all 23 old URLs still work | |
+| Hot-linked images | 43 watermarked iStock previews + 5 dead `source.unsplash.com` links | **0** (openly licensed Dog CEO photos, drawn fallback) | |
+| Unused server packages in the client (express, nodemailer, cors, axios, concurrently) | 5 | **0** | |
 
-## 🚀 Getting Started
+Lighthouse ran headless Chrome against `vite preview` (v2) and a static server (v1) with the default mobile and desktop presets. Best practices is 96 on both: the sandbox where I measured blocks external image hosts, so both builds log failed image requests.
 
-Follow these steps to run the project locally:
+## What changed
 
-### 1. Clone the Repository
+**Content as data.** The 15 article components (`blog1.js` … `Readmore5.js`) and the vet guide were parsed into structured JSON (`src/content/bodies.json`): headings, paragraphs, lists and inline bold/italic/links. One `ArticlePage` renders all of them. `scripts/build-content.mjs` regenerates the catalog (titles, categories, dates, word counts) and CI fails if it is stale. Data fixes during the migration:
+- 16 leftover JSX fragments removed
+- a duplicated title fixed
+- an impossible date (31 April) corrected
+- 7 fake list-item headings turned into real `h3`s
+
+**Features**
+- **Search** across titles, excerpts and full article text, ranked title > excerpt > body. The query is kept in the URL, so results can be shared.
+- **Topics** (Training, Health & Nutrition, Care, Grooming, Breeds, Lifestyle) with counts.
+- **Article pages** with reading time, a table of contents, a reading-progress bar, copy-link and related reads.
+- **Bookmarks** saved on the device. They stay in sync across components and browser tabs (`useSyncExternalStore` plus the `storage` event).
+- **Breed explorer**: 10 family favourites with temperament notes, every breed in the Dog CEO library with a filter, and a photo gallery per breed. Requests are de-duplicated in memory and cached for the session. Photos load only when they scroll near the viewport. If the API is down, a drawn placeholder is shown.
+- **Contact form** with validation and accessible errors (focus goes to the first problem). Drafts are saved on the device. Submitting opens the visitor's mail app with the message filled in. v1 only wrote to `localStorage` and showed a fake "sent".
+- **Dark mode** that follows the system setting and remembers the visitor's choice, with no flash on load.
+- **404 page**, an error boundary, a skip link, reduced-motion support and a layout that works from phone to desktop widths.
+
+**Engineering**
+- TypeScript strict mode, ESLint with zero warnings allowed, and lazy-loaded routes.
+- `HashRouter`, so deep links work on GitHub Pages without a server.
+- Self-hosted variable fonts (Fredoka and Inter). No third-party font requests.
+- Links inside article content are restricted to `http`, `https` and `mailto`.
+
+## Project structure
+
+```
+src/
+  content/       catalog.json (metadata) · bodies.json (article text)
+  lib/           catalog · library (lazy) · dogApi · contact · storage · text
+  hooks/         useBookmarks · useTheme · useAsync · useDocumentTitle
+  components/    Layout · ArticleCard · ArticleBody · DogPhoto · RichText · …
+  pages/         Home · Articles · ArticlePage · Breeds · Saved · Contact · NotFound
+  test/          setup, fake Dog CEO API, router render helper
+scripts/build-content.mjs
+.github/workflows/ci.yml                 lint → typecheck → test + coverage → build → deploy
+.github/workflows/claude-code-review.yml AI review on every pull request
+```
+
+## Run it
 
 ```bash
-git clone https://github.com/Akaur54/FlurryFlix.git
-cd FlurryFlix
+npm ci
+npm run dev        # http://localhost:5173
+npm test           # 64 tests
+npm run coverage   # coverage report in ./coverage
+npm run build      # production build in ./dist
 ```
 
-### 2. Install Dependencies
+The contact form sends to the address in `VITE_CONTACT_EMAIL`, or to the default set in `src/lib/contact.ts`.
 
-```bash
-npm install
-```
+## CI/CD
 
-### 3. Run the Development Server
+- **CI** (`ci.yml`) runs on every push and pull request:
+  1. content check
+  2. lint and typecheck
+  3. tests with an 85% coverage gate
+  4. production build
 
-```bash
-npm start
-```
+  It writes coverage and gzip bundle sizes to the job summary. On `main` it then publishes `dist/` to the `gh-pages` branch.
+- **Claude Code Review** (`claude-code-review.yml`) reviews each pull request and posts inline comments. One-time setup: add an `ANTHROPIC_API_KEY` repository secret.
 
-Visit [http://localhost:3000](http://localhost:3000) to view the app.
+## Credits
 
----
-
-## 📦 Deploying to GitHub Pages
-
-This project is configured to deploy with GitHub Pages.
-
-### 1. Update `package.json`
-
-Ensure your `homepage` field is set:
-
-```json
-"homepage": "https://akaur54.github.io/FlurryFlix"
-```
-
-### 2. Deploy
-
-```bash
-npm run build
-npm run deploy
-```
-
----
-
-## 📁 Folder Structure
-
-```
-dog-blog/
-├── public/             # Static assets (favicon, index.html)
-├── src/
-│   ├── components/     # Reusable components (Navbar, BlogCard, Footer, etc.)
-│   ├── pages/          # Main pages (Home, Blog, About)
-│   ├── data/           # Static or dynamic blog data
-│   ├── App.js          # Root component
-│   └── index.js        # Entry point
-├── package.json        # Project configuration
-├── README.md           # Documentation
-```
-
----
-
-## ✍️ Author
-
-**Amanpreet Kaur**  
-Frontend Developer | Passionate about web design and user experience
-
-📧 **Email**: [amanpreetkaur42756@gmail.com](mailto:amanpreetkaur42756@gmail.com)  
-🐙 **GitHub**: [@Akaur54](https://github.com/Akaur54)  
-🌐 **Portfolio**: [portfolio-nu-lake-63.vercel.app](https://portfolio-nu-lake-63.vercel.app/)  
-🔗 **LinkedIn**: [@amanpreet-kaur1209](https://www.linkedin.com/in/amanpreet-kaur1209)
-
----
-
-## 🤝 Contributing
-
-Feel free to fork the repository, create a new branch, and submit a pull request! Contributions are always welcome.
-
-```bash
-git checkout -b feature/amazing-feature
-git commit -m "Add amazing feature"
-git push origin feature/amazing-feature
-```
-
----
-
-## 📜 License
-
-This project is open-source and available under the **MIT License**.
-
----
-
-## ❤️ A Note from the Creator
-
-This project is made with love for dogs and code alike. If you enjoy it, give it a ⭐ on GitHub and share it with fellow dog lovers!
+Dog photos come from the [Dog CEO API](https://dog.ceo/dog-api/), which serves the Stanford Dogs Dataset. The articles are general guidance, not veterinary advice.
